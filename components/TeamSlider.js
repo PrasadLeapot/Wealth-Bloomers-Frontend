@@ -1,15 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PersonCard from "./PersonCard";
 
 const SWIPE_THRESHOLD = 60;
 const CLICK_TOLERANCE = 8;
+const AUTO_SLIDE_MS = 3000;
 
 export default function TeamSlider({ people = [] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const startX = useRef(null);
   const pointerId = useRef(null);
@@ -17,6 +19,17 @@ export default function TeamSlider({ people = [] }) {
   const movedDistance = useRef(0);
 
   const total = people.length;
+
+  useEffect(() => {
+    if (total <= 1 || isDragging || isPaused) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, AUTO_SLIDE_MS);
+
+    return () => clearInterval(timer);
+  }, [total, isDragging, isPaused]);
+
   if (!total) return null;
 
   const last = total - 1;
@@ -83,6 +96,14 @@ export default function TeamSlider({ people = [] }) {
       className="team-curved"
       aria-roledescription="carousel"
       aria-label="Team members"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
     >
       <div
         className={`team-curved-viewport ${isDragging ? "is-dragging" : ""}`}

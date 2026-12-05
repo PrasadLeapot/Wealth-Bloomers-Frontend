@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const API_URL = (
   process.env.STRAPI_URL ||
-  "https://strapi-wealth-bloomers.onrender.com" || "http://localhost:1337"
+  "https://strapi-wealth-bloomers.onrender.com" 
 ).replace(/\/$/, ""); 
 
 const initialForm = {

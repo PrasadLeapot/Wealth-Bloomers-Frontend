@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const API_URL = (
-  process.env.STRAPI_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
   "https://strapi-wealth-bloomers.onrender.com"
 ).replace(/\/$/, "");
 

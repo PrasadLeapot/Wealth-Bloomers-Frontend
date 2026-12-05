@@ -1,11 +1,11 @@
-"use client"; 
+"use client";
 
 import { useState } from "react";
 
 const API_URL = (
   process.env.STRAPI_URL ||
-  "https://strapi-wealth-bloomers.onrender.com" 
-).replace(/\/$/, ""); 
+  "https://strapi-wealth-bloomers.onrender.com"
+).replace(/\/$/, "");
 
 const initialForm = {
   fullName: "",
@@ -62,7 +62,7 @@ export default function ContactForm() {
       }
 
       setFeedback({
-        type: result.data?.emailSent === false ? "warning" : "success",
+        type: "success",
         message: result.message,
       });
 
